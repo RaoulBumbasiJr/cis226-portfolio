@@ -8,3 +8,4 @@ College.
 
 - `weeks-01-07/` - my strongest command-line work from the first seven weeks
 - `week08-rehearsal/` - a dress rehearsal of the whole system, from files to I/O
+- `week09-networking/` - my Week 9 work: finding whether a problem is the network or the host

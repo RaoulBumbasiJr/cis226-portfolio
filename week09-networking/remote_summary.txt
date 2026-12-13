@@ -1,0 +1,13 @@
+=== 1. Keys ===
+-rw------- 1 labex labex 411 Dec 14 00:41 /home/labex/.ssh/driftwood_key
+-rw-r--r-- 1 labex labex 101 Dec 14 00:41 /home/labex/.ssh/driftwood_key.pub
+
+=== 2. Server side ===
+-rw------- 1 intern intern 101 Dec 14 00:42 /home/intern/.ssh/authorized_keys
+LISTEN 0 128    127.0.0.1:2222    0.0.0.0:* users:(("sshd",pid=1119,fd=3))
+
+=== 3. Login as intern ===
+uid=5002(intern) gid=5005(intern) groups=5005(intern),5004(otterstaff)
+
+=== 4. Copy ===
+Identical - transfer verified
