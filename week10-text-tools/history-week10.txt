@@ -1,0 +1,108 @@
+    1  cd /workspaces/cis226-portfolio
+    2  git pull
+    3  git log --oneline | head -3
+    4  mkdir -p week10-text-tools/site
+    5  cd week10-text-tools
+    6  printf '%s\n' '<html>' '<h1>Driftwood Books</h1>' '<p>Call us: 555-0142</p>' '<a href="http://driftwood-books.example/old-shop/">Visit the shop</a>' '<!-- internal: db_login=placeholder-only -->' '</html>' | tee site/page{001..100}.html > /dev/null
+    7  ls site | wc -l
+    8  cat site/page001.html
+    9  cat > driftwood.conf <<'EOF'
+# Driftwood Books - site settings
+# Never leave admin_page set to public.
+site_name = Driftwood Books
+port = 8000
+bind = 127.0.0.1
+debug = on
+admin_page = public
+# TODO: ask the shop cat what this setting does
+cat_mode = purr
+backup_dir = /srv/driftwood/backup
+log_file = /srv/driftwood/site.log
+EOF
+
+   10  cat > sales.csv <<'EOF'
+date,title,qty,price,channel
+2026-10-01,Sea Glass and Silence,3,14.50,shop
+2026-10-01,The Lighthouse Cookbook,2,22.00,online
+2026-10-02,Tides of Tuesday,5,9.99,market
+2026-10-02,A Field Guide to Fog,1,18.00,shop
+2026-10-03,Otter Creek Tales,4,12.50,online
+2026-10-03,The Quiet Harbor,6,10.00,market
+2026-10-04,Compass Rose,2,16.25,shop
+2026-10-04,Salt and Paper,8,7.50,online
+2026-10-05,Beachcombers Almanac,3,19.95,shop
+2026-10-05,Sea Glass and Silence,7,14.50,market
+2026-10-06,Tides of Tuesday,2,9.99,online
+2026-10-06,Otter Creek Tales,1,12.50,shop
+EOF
+
+   11  git add .
+   12  git commit -m "Add Week 10 starter files"
+   13  git status
+   14  ls -l /etc/passwd /etc/group /etc/hosts
+   15  head -3 /etc/passwd
+   16  cat /etc/hosts
+   17  command -v vim > /dev/null || { sudo apt-get update && sudo apt-get install -y vim; }
+   18  cd /workspaces/cis226-portfolio/week10-text-tools
+   19  vim driftwood.conf
+   20  git status
+   21  wc -l driftwood.conf
+   22  cat > shelf.txt <<'EOF'
+Shelf A
+Sea Glass and Silence
+Sea Glass and Silence
+The Quiet Harbor
+Compass Rose
+TEMP
+TEMP
+TEMP
+Shelf B
+Tides of Tuesday
+EOF
+
+   23  vim shelf.txt
+   24  grep -n number ~/.vimrc
+   25  cp ~/.vimrc /workspaces/cis226-portfolio/week10-text-tools/vimrc
+   26  cat -n shelf.txt
+   27  vim driftwood.conf
+   28  cat -n driftwood.conf
+   29  git diff
+   30  git add driftwood.conf
+   31  git commit -m "Fix bind address and tighten settings in driftwood.conf"
+   32  cd /workspaces/cis226-portfolio/week10-text-tools
+   33  sed 's/555-0142/555-0199/' site/page001.html
+   34  grep 555 site/page001.html
+   35  sed 's/http://driftwood-books.example/old-shop//' site/page001.html
+   36  sed 's|http://driftwood-books.example/old-shop/|https://driftwood-books.example/new-shop/|' site/page001.html
+   37  grep -l 555-0142 site/*.html | wc -l
+   38  sed -n '3,4p' site/page001.html
+   39  sed -n '/^<h1>/p' site/page001.html
+   40  sed -n '/^<!-- internal:/p' site/page001.html
+   41  sed -i 's/Driftwood/Dragonfly/g' site/*.html
+   42  grep -l Dragonfly site/*.html | wc -l
+   43  git status --short | head -3
+   44  git restore site
+   45  grep -l Dragonfly site/*.html | wc -l
+   46  sed -i 's/555-0142/555-0199/g' site/*.html
+   47  sed -i 's|http://driftwood-books.example/old-shop/|https://driftwood-books.example/new-shop/|g' site/*.html
+   48  sed -i '/^<!-- internal:/d' site/*.html
+   49  grep -l 555-0142 site/*.html | wc -l
+   50  grep -l 555-0199 site/*.html | wc -l
+   51  cat site/page001.html
+   52  git diff --shortstat
+   53  git add site
+   54  git commit -m "Update phone and link, remove staff notes on all pages"
+   55  awk -F, '{print $2, $3}' sales.csv | head -4
+   56  awk -F, 'NR>1 {print $2, $3*$4}' sales.csv
+   57  awk -F, 'NR>1 && $3>=5 {print $2, $3}' sales.csv
+   58  awk -F, 'NR>1 {total += $3*$4} END {printf "Revenue: $%.2f\n", total}' sales.csv
+   59  awk -F, 'NR>1 {books += $3} END {print books " books sold"}' sales.csv
+   60  awk -F, 'NR>1 && $5=="online" {t += $3*$4} END {printf "Online: $%.2f\n", t}' sales.csv
+   61  awk -F: '{print $1, $7}' /etc/passwd | head -5
+   62  awk -F: '{print $7}' /etc/passwd | sort | uniq -c | sort -rn
+   63  cd /workspaces/cis226-portfolio/week10-text-tools
+   64  { echo "=== 1. Config ==="; grep -E "^(bind|debug|admin_page)" driftwood.conf; echo; echo "=== 2. Site ==="; echo "Pages with the OLD phone:"; grep -l 555-0142 site/*.html | wc -l; echo "Pages with the NEW phone:"; grep -l 555-0199 site/*.html | wc -l; echo; echo "=== 3. Sales ==="; awk -F, 'NR>1 {t+=$3*$4} END {printf "Revenue: $%.2f\n", t}' sales.csv; echo; echo "=== 4. Users ==="; awk -F: '{print $7}' /etc/passwd | sort | uniq -c | sort -rn | head -3; echo; echo "=== 5. Shelf ==="; cat -n shelf.txt; echo; } | tee week10_summary.txt
+   65  vim ../README.md
+   66  cat week10-text-tools/history-week10.txt
+   67  cd /workspaces/cis226-portfolio/week10-text-tools
+   68  history > history-week10.txt
