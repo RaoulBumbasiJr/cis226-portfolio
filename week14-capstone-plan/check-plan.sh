@@ -3,8 +3,8 @@
 set -euo pipefail
 
 usage() {
-	echo "Usage: /check-plan.sh [plan-fil]"
-	echo "Checks for sic sections, each with at least 10 words."
+    echo "Usage: ./check-plan.sh [plan-file]"
+    echo "Checks for six sections, each with at least 10 words."
 }
 
 log() {
@@ -28,8 +28,8 @@ check_section() {
 	fi
 }
 
-case "{1:-}" in
-	-h|help)
+case "${1:-}" in
+    -h|--help)
 		usage
 		exit 0
 		;;
@@ -59,7 +59,7 @@ sections=(
 good=0
 bad=0
 
-for section in for section in "${sections[@]}"; do
+for section in "${sections[@]}"; do
 	if check_section "$plan" "$section"; then
 		good=$((good + 1))
 		else
