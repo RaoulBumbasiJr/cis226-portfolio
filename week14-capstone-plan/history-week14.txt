@@ -1,0 +1,71 @@
+    1  cd /workspaces/cis226-portfolio
+    2  git pull
+    3  mkdir -p week14-capstone-plan
+    4  cd week14-capstone-plan
+    5  wc -l ../week13-loops/report-all.sh
+    6  vim choice.txt
+    7  git add choice.txt
+    8  git commit -m "Choose my Capstone project"
+    9  mkdir -p testdata
+   10  df --output=pcent / | tail -n 1 | tr -dc '0-9'
+   11  vim spike.sh
+   12  chmod +x spike.sh
+   13  ./spike.sh 2>&1 | tee spike-output.txt
+   14  git add spike.sh spike-output.txt
+   15  git commit -m "Add disk usage spike"
+   16  cat > PLAN.md <<'EOF'
+# Capstone Plan
+## Problem
+## What it does
+## How it works
+## What can go wrong
+## How I will test it
+## Week 15 schedule
+EOF
+
+   17  cp PLAN.md PLAN-starter.md
+   18  ls
+   19  vim check-plan.sh
+   20  chmod +x check-plan.sh
+   21  ./check-plan.sh --help
+   22  ./check-plan.sh
+   23  echo $?
+   24  ./check-plan.sh no-such-plan.md
+   25  echo $?
+   26  touch blank.md
+   27  ./check-plan.sh blank.md
+   28  echo $?
+   29  rm blank.md
+   30  sed -i 's/pipefall/pipefail/g' check-plan.sh
+   31  ./check-plan.sh --help
+   32  ./check-plan.sh
+   33  echo $?
+   34  ./check-plan.sh no-such-plan.md
+   35  echo $?
+   36  touch blank.md
+   37  ./check-plan.sh blank.md
+   38  echo $?
+   39  rm blank.md
+   40  git add check-plan.sh PLAN.md PLAN-starter.md
+   41  git commit -m "Add check-plan.sh and the plan starter"
+   42  cat -n check-plan.sh
+   43  sed -i '62c\for section in "${sections[@]}"; do' check-plan.sh
+   44  cat -n check-plan.sh | head -58
+   45  sed -i '6c\    echo "Usage: ./check-plan.sh [plan-file]"' check-plan.sh
+   46  sed -i '7c\    echo "Checks for six sections, each with at least 10 words."' check-plan.sh
+   47  sed -i '31c\case "${1:-}" in' check-plan.sh
+   48  sed -i '32c\    -h|--help)' check-plan.sh
+   49  ./check-plan.sh --help
+   50  ./check-plan.sh
+   51  echo $?
+   52  git add check-plan.sh PLAN.md PLAN-starter.md
+   53  git commit -m "Add check-plan.sh and the plan starter"
+   54  vim PLAN.md
+   55  ./check-plan.sh
+   56  echo $?
+   57  git add PLAN.md
+   58  git commit -m "Complete Capstone plan"
+   59  git add PLAN.md
+   60  git commit -m "Complete Capstone plan"
+   61  echo '- week14-capstone-plan: my Capstone plan, written before the code' >> ../README.md
+   62  history > history-week14.txt

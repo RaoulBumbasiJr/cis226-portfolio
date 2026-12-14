@@ -12,3 +12,4 @@ College.
 - `week09-networking/` - my Week 9 work: finding whether a problem is the network or the host
 - `week10-text-tools/` - my Week 10 work: editing text with vim, sed, and awk
 - `week11-first-scripts` -  my first Bash scripts
+- week14-capstone-plan: my Capstone plan, written before the code
